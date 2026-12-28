@@ -437,7 +437,7 @@ export function renderPage() {
     .status-popover { position: fixed; inset: 74px 18px auto auto; margin: 0; width: min(320px, calc(100vw - 24px)); max-height: calc(100dvh - 90px); overflow: auto; height: auto; }
     .status-popover:popover-open { display: block; animation: panel-in .2s ease both; }
     .status-popover::backdrop { background: transparent; }
-    @media (min-width: 861px) { .gem { grid-template-columns: 48px minmax(0, 1fr); } .gem img { width: 48px; height: 48px; } .gem .tw { grid-column: 2; } }
+    @media (min-width: 861px) { .gem { grid-template-columns: 48px minmax(0, 1fr); } .gem img { width: 48px; height: 48px; } .gem .tw, .gem .db-links { grid-column: 2; } }
 
     .status-popover { padding: 18px; border-color: #8e7445; background: radial-gradient(ellipse at 0 0, rgba(132,103,49,.12), transparent 70%), #11171b; box-shadow: 0 18px 60px #000a, inset 0 0 0 3px #0b1014; }
     .status-popover:hover { transform: none; box-shadow: 0 18px 60px #000a, inset 0 0 0 3px #0b1014; }
@@ -457,6 +457,9 @@ export function renderPage() {
     .status-details dd { margin: 0; color: #d6c399; font-size: 13px; font-variant-numeric: tabular-nums; }
     .status-details small { color: #8e9ca3; font-size: 11px; margin-left: 3px; }
     .status-footnote { border-top: 1px solid #a88b4e22; padding-top: 11px; color: #75838a; font-size: 11px; }
+    .db-links { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .db-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid rgba(196,158,84,.35); border-radius: 3px; color: #d8bd7d; background: rgba(196,158,84,.07); font-size: 11px; text-decoration: none; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+    .db-link:hover { border-color: #e0bc70; background: rgba(196,158,84,.18); transform: translateY(-1px); }
     .search-row { display: block; }
     .input-shell.is-loading::after { content: ""; position: absolute; right: 12px; top: 14px; width: 14px; height: 14px; border: 2px solid #d4b36c44; border-top-color: var(--gold); border-radius: 50%; animation: spin .7s linear infinite; }
     .input-shell.is-loading input { padding-right: 36px; }
@@ -709,7 +712,8 @@ export function renderPage() {
         }
         result.classList.add("is-on");
         result.innerHTML = data.matches.map((gem) => {
-          return '<article class="gem"><img src="' + escapeHtml(gem.icon) + '" alt="' + escapeHtml(gem.cn) + '"><div><small>' + escapeHtml(gem.kindLabel) + " · " + escapeHtml(gem.us) + '</small><b>简体</b><strong>' + escapeHtml(gem.cn) + '</strong></div><div class="tw"><b>繁体</b><strong>' + escapeHtml(gem.tw) + "</strong></div></article>";
+          const slug = encodeURIComponent(gem.slug);
+          return '<article class="gem"><img src="' + escapeHtml(gem.icon) + '" alt="' + escapeHtml(gem.cn) + '"><div><small>' + escapeHtml(gem.kindLabel) + " · " + escapeHtml(gem.us) + '</small><b>简体</b><strong>' + escapeHtml(gem.cn) + '</strong></div><div class="tw"><b>繁体</b><strong>' + escapeHtml(gem.tw) + '</strong></div><div class="db-links"><a class="db-link" href="https://poe2db.tw/cn/' + slug + '" target="_blank" rel="noopener">国服 DB ↗</a><a class="db-link" href="https://poe2db.tw/us/' + slug + '" target="_blank" rel="noopener">国际服 DB ↗</a></div></article>';
         }).join("");
         layoutMasonry();
       } catch (requestError) {
