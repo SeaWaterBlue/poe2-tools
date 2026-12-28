@@ -10,6 +10,11 @@ const iconSrc = path.resolve(root, "../_gem_i18n/icons");
 const iconDst = path.join(root, "public/icons");
 const dataDir = path.join(root, "data");
 
+if (!fs.existsSync(pairsPath)) {
+  console.log("pairs.json 不存在，使用仓库中已有的 data 和 public/icons，跳过数据重建。");
+  process.exit(0);
+}
+
 const pairs = JSON.parse(fs.readFileSync(pairsPath, "utf8"));
 const kindLabel = {
   skill: "技能宝石",
