@@ -6,7 +6,7 @@ export function renderPage() {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>POE2工具</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
     :root {
       --bg: #0d1013;
       --card: rgba(29, 31, 31, 0.96);
@@ -29,7 +29,7 @@ export function renderPage() {
         radial-gradient(circle at 84% 14%, rgba(161, 126, 65, 0.14), transparent 24%),
         linear-gradient(135deg, #0c0f11 0%, #171817 52%, #0c0f11 100%);
       color: var(--ink);
-      font-family: "Rajdhani", "PingFang SC", "Hiragino Sans GB", "Heiti SC", "PingFang TC", "Heiti TC", sans-serif;
+      font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Heiti SC", "PingFang TC", "Heiti TC", sans-serif;
       letter-spacing: .015em;
     }
     header {
@@ -392,7 +392,7 @@ export function renderPage() {
     .card::before { inset: 6px; border-radius: 2px; border: 1px solid rgba(226,193,118,.13); }
     .card::after { left: 50%; top: -1px; width: 220px; height: 2px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #e0bc70 18%, #fff0bc 50%, #e0bc70 82%, transparent); }
     .feature { min-width: 0; }
-    .feature h2 { font-family: Georgia, "Songti SC", serif; font-size: 28px; letter-spacing: .01em; text-shadow: 0 2px 0 #17120b, 0 0 18px rgba(226,193,118,.12); }
+    .feature h2 { font-family: "Noto Sans SC", "PingFang SC", sans-serif; font-size: 24px; font-weight: 700; letter-spacing: .02em; text-shadow: 0 2px 0 #17120b, 0 0 18px rgba(226,193,118,.12); }
     .feature .card-kicker, .side-card .card-kicker { font-family: Georgia, serif; font-size: 11px; color: #cda75b; letter-spacing: .2em; }
     .help { margin-bottom: 10px; }
     .language-row { margin-bottom: 15px; }
@@ -400,7 +400,7 @@ export function renderPage() {
     .feature-body { gap: 16px; }
     label { margin-bottom: 6px; color: #d7c69e; font-size: 13px; }
     .input-shell::before { left: 12px; top: 8px; font-size: 20px; color: #dab56c; }
-    .input-shell input, input[type="text"] { display: block; width: 100%; height: 44px; min-height: 44px; padding: 0 12px 0 36px; border-radius: 3px; border: 1px solid rgba(191,158,91,.62); background: linear-gradient(180deg, rgba(7,12,17,.9), rgba(16,20,24,.86)); font-family: "Rajdhani", "PingFang SC", sans-serif; font-size: 15px; line-height: 44px; }
+    .input-shell input, input[type="text"] { display: block; width: 100%; height: 44px; min-height: 44px; padding: 0 12px 0 36px; border-radius: 3px; border: 1px solid rgba(191,158,91,.62); background: linear-gradient(180deg, rgba(7,12,17,.9), rgba(16,20,24,.86)); font-family: "Noto Sans SC", "PingFang SC", sans-serif; font-size: 14px; line-height: 44px; }
     .input-shell input::placeholder { color: #72808a; opacity: 1; }
     .input-shell input:focus { border-color: #e0bc70; box-shadow: 0 0 0 2px rgba(224,188,112,.15), inset 0 0 18px rgba(224,188,112,.05); }
     .actions { margin-top: 12px; gap: 8px; }
@@ -460,6 +460,7 @@ export function renderPage() {
     .db-links { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
     .db-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid rgba(196,158,84,.35); border-radius: 3px; color: #d8bd7d; background: rgba(196,158,84,.07); font-size: 11px; text-decoration: none; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
     .db-link:hover { border-color: #e0bc70; background: rgba(196,158,84,.18); transform: translateY(-1px); }
+    .go, .clear, .status-trigger, .db-link { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
     .search-row { display: block; }
     .input-shell.is-loading::after { content: ""; position: absolute; right: 12px; top: 14px; width: 14px; height: 14px; border: 2px solid #d4b36c44; border-top-color: var(--gold); border-radius: 50%; animation: spin .7s linear infinite; }
     .input-shell.is-loading input { padding-right: 36px; }
