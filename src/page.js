@@ -457,7 +457,7 @@ export function renderPage() {
     .status-details dd { margin: 0; color: #d6c399; font-size: 13px; font-variant-numeric: tabular-nums; }
     .status-details small { color: #8e9ca3; font-size: 11px; margin-left: 3px; }
     .status-footnote { border-top: 1px solid #a88b4e22; padding-top: 11px; color: #75838a; font-size: 11px; }
-    .db-links { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .db-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
     .db-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid rgba(196,158,84,.35); border-radius: 3px; color: #d8bd7d; background: rgba(196,158,84,.07); font-size: 11px; text-decoration: none; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
     .db-link:hover { border-color: #e0bc70; background: rgba(196,158,84,.18); transform: translateY(-1px); }
     .go, .clear, .status-trigger, .db-link { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
@@ -714,7 +714,7 @@ export function renderPage() {
         result.classList.add("is-on");
         result.innerHTML = data.matches.map((gem) => {
           const slug = encodeURIComponent(gem.slug);
-          return '<article class="gem"><img src="' + escapeHtml(gem.icon) + '" alt="' + escapeHtml(gem.cn) + '"><div><small>' + escapeHtml(gem.kindLabel) + " · " + escapeHtml(gem.us) + '</small><b>简体</b><strong>' + escapeHtml(gem.cn) + '</strong></div><div class="tw"><b>繁体</b><strong>' + escapeHtml(gem.tw) + '</strong></div><div class="db-links"><a class="db-link" href="https://poe2db.tw/cn/' + slug + '" target="_blank" rel="noopener">国服 DB ↗</a><a class="db-link" href="https://poe2db.tw/us/' + slug + '" target="_blank" rel="noopener">国际服 DB ↗</a></div></article>';
+          return '<article class="gem"><img src="' + escapeHtml(gem.icon) + '" alt="' + escapeHtml(gem.cn) + '"><div><small>' + escapeHtml(gem.kindLabel) + " · " + escapeHtml(gem.us) + '</small><b>简体</b><strong>' + escapeHtml(gem.cn) + '</strong></div><div class="tw"><b>繁体</b><strong>' + escapeHtml(gem.tw) + '</strong><div class="db-links"><a class="db-link" href="https://poe2db.tw/cn/' + slug + '" target="_blank" rel="noopener">国服 DB ↗</a><a class="db-link" href="https://poe2db.tw/us/' + slug + '" target="_blank" rel="noopener">国际服 DB ↗</a></div></div></article>';
         }).join("");
         layoutMasonry();
       } catch (requestError) {
