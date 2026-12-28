@@ -718,7 +718,7 @@ function renderPage() {
         result.classList.add("is-on");
         result.innerHTML = data.matches.map((gem) => {
           const slug = encodeURIComponent(gem.slug);
-          return '<article class="gem"><img src="' + escapeHtml(gem.icon) + '" alt="' + escapeHtml(gem.cn) + '"><div><small>' + escapeHtml(gem.kindLabel) + " \xB7 " + escapeHtml(gem.us) + '</small><b>\u7B80\u4F53</b><strong>' + escapeHtml(gem.cn) + '</strong></div><div class="tw"><b>\u7E41\u4F53</b><strong>' + escapeHtml(gem.tw) + '</strong><div class="db-links"><a class="db-link" href="https://poe2db.tw/cn/' + slug + '" target="_blank" rel="noopener">\u56FD\u670D DB \u2197</a><a class="db-link" href="https://poe2db.tw/us/' + slug + '" target="_blank" rel="noopener">\u56FD\u9645\u670D DB \u2197</a></div></div></article>';
+          return '<article class="gem"><img src="' + escapeHtml(gem.icon) + '" alt="' + escapeHtml(gem.cn) + '"><div><small>' + escapeHtml(gem.kindLabel) + " \xB7 " + escapeHtml(gem.us) + '</small><b>\u7B80\u4F53</b><strong>' + escapeHtml(gem.cn) + '</strong></div><div class="tw"><b>\u7E41\u4F53</b><strong>' + escapeHtml(gem.tw) + '</strong><div class="db-links"><a class="db-link" href="https://poe2db.tw/cn/' + slug + '" target="_blank" rel="noopener">\u56FD\u670D DB \u2197</a><a class="db-link" href="https://poe2db.tw/tw/' + slug + '" target="_blank" rel="noopener">\u56FD\u9645\u670D\u7E41\u4E2D DB \u2197</a></div></div></article>';
         }).join("");
         layoutMasonry();
       } catch (requestError) {
