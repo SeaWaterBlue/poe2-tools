@@ -1,0 +1,13 @@
+{
+  "name": "poe2-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build-data": "node scripts/build-data.mjs",
+    "build": "node scripts/build-data.mjs && esbuild src/index.js --bundle --format=esm --outfile=worker.js --platform=browser",
+    "start": "node local.mjs"
+  },
+  "dependencies": {
+    "opencc-js": "1.4.2"
+  }
+}
